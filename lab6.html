@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffbea;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .calculator {
+            background: #ffe88c;
+            width: 340px;
+            padding: 18px 15px;
+            border: 2px solid black;
+            border-radius: 42px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        h4 {
+            margin: 0 0 18px;
+            font-size: 16px;
+        }
+
+        h2 {
+            margin-bottom: 22px;
+            font-size: 22px;
+        }
+
+        .inputs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        input {
+            width: 50%;
+            padding: 8px;
+            border: 1px solid gray;
+            border-radius: 5px;
+            box-shadow: 0 2px 3px rgba(0,0,0,0.2);
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 10px 5px;
+        }
+
+        button {
+            background: #7770b5;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 8px 5px;
+            cursor: pointer;
+            font-size: 12px;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+        }
+
+        button:hover {
+            background: #5e579e;
+        }
+
+        #result {
+            font-size: 15px;
+            margin-top: 17px;
+            font-weight: normal;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator">
+
+        <h4>Name : Kishan k | USN : 1BI24CS104</h4>
+
+        <h2>Simple Calculator</h2>
+
+        <div class="inputs">
+            <input type="number" id="a" placeholder="First number">
+            <input type="number" id="b" placeholder="Second number">
+        </div>
+
+        <div class="buttons">
+            <button onclick="cal('+')">Sum</button>
+            <button onclick="cal('-')">Difference</button>
+            <button onclick="cal('*')">Product</button>
+
+            <button onclick="cal('/')">Quotient</button>
+            <button onclick="cal('%')">Remainder</button>
+            <button onclick="cal('**')">Power</button>
+
+            <button onclick="cal('sqrt')">Square Root</button>
+            <button onclick="cal('square')">Square</button>
+        </div>
+
+        <p id="result">Result:</p>
+
+    </div>
+
+    <script>
+        function cal(op) {
+
+            var a = document.getElementById("a").value;
+            var b = document.getElementById("b").value;
+
+            var r;
+
+            if (a === "" || (op !== "sqrt" && op !== "square" && b === "")) {
+                document.getElementById("result").innerHTML = "Enter the numbers";
+                return;
+            }
+
+            a = Number(a);
+            b = Number(b);
+
+            switch(op) {
+
+                case '+':
+                    r = a + b;
+                    break;
+
+                case '-':
+                    r = a - b;
+                    break;
+
+                case '*':
+                    r = a * b;
+                    break;
+
+                case '/':
+                    r = b == 0 ? "Cannot divide by zero" : a / b;
+                    break;
+
+                case '%':
+                    r = b == 0 ? "Cannot divide by zero" : a % b;
+                    break;
+
+                case '**':
+                    r = a ** b;
+                    break;
+
+                case 'sqrt':
+                    r = a < 0 ? "Invalid input" : Math.sqrt(a);
+                    break;
+
+                case 'square':
+                    r = a * a;
+                    break;
+            }
+
+            document.getElementById("result").innerHTML = "Result: " + r;
+        }
+    </script>
+
+</body>
+</html>
